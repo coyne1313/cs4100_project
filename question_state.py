@@ -23,11 +23,12 @@ class QuestionState:
     scores: list[float]
     gold: set[int]
 
-    def make_question(row, distractors, vectorizer, max_depth=20, range=None):
+    @staticmethod
+    def make_question(row, distractors, vectorizer, max_depth=20, rng=None):
         facts = [row['fact1'], row['fact2']]
         pool = facts + list(distractors)
-        if range is not None:
-            range.shuffle(pool)
+        if rng is not None:
+            rng.shuffle(pool)
 
         query = make_query(row.question, row.choices['text'])
         ranked = vectorizer.rank(query, pool, top_k=max_depth)
@@ -36,6 +37,6 @@ class QuestionState:
         scores = [score for _, score in ranked]
         gold = {i for i, sentence in enumerate(candidate_answers) if sentence in facts}
 
-        return QuestionState(row.id, query, candidate_answers, scores, gold)
+        return QuestionState(row['id'], query, candidate_answers, scores, gold)
 
     
