@@ -1,0 +1,1 @@
+"""Non-learned stopping baselines: fixed k, score threshold, oracle."""
