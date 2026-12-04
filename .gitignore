@@ -1,0 +1,27 @@
+# python bytecode / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# virtual environments
+.venv/
+venv/
+env/
+
+# local secrets
+.env
+
+# generated retrieval cache (rebuild with: python -m retrieval.build_cache)
+data/
+
+# model checkpoints and training logs
+*.pt
+*.pth
+checkpoints/
+runs/
+
+# editor / OS files
+.vscode/
+.idea/
+.DS_Store

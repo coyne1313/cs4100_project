@@ -67,7 +67,7 @@ def make_query(question, choices=()):
     The proposal queries with the question alone, or with its eight choices
     added. Choices are extra text, not labels.
     """
-    parts = [question, *(choices or ())]
+    parts = [question, *choices]
     return ' '.join(str(p) for p in parts if p)
 
 
