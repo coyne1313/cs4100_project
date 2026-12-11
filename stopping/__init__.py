@@ -1,0 +1,1 @@
+"""Optimal-stopping view: sentences are revealed one at a time; decide when to stop."""
