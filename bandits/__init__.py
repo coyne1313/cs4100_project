@@ -1,0 +1,1 @@
+"""Contextual-bandit view: choose the retrieval depth k in one shot per question."""
